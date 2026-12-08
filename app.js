@@ -69,29 +69,116 @@ function kmRun() {
   return Math.round(km * 10) / 10;
 }
 
-/* ---------- Daily ticks ---------- */
-// Same keys as before, so earlier days still count
-const DAILY = [
-  ['manifest', 'Manifest', 'Say it out loud'],
-  ['steps', 'Steps', 'At least 10,000'],
-  ['stretch', 'Stretch', '5 to 10 minutes'],
-  ['sleep', 'Sleep', '8.5 hours'],
-  ['water', 'Water', 'At least 2 litres'],
-  ['protein', 'Protein', ''],
-];
-const weight = () => Number(store.json('stats').weight) || 0;
+/* ---------- Daily habits ---------- */
+const CUP_ML = 250;
+const CUPS = 8; // 8 x 250 ml = 2 L
+
+const proteinGoal = () => {
+  const kg = Number(store.json('stats').weight);
+  return kg > 0 ? Math.round(kg * 1.2) : 0;
+};
 
 function isOn(habit, e) {
-  if (habit === 'water') return (e.water || 0) >= 2000;
-  if (habit === 'protein') return e.proteinDone ?? Boolean(e.goal && e.protein >= e.goal);
+  if (habit === 'water') return (e.water || 0) >= CUPS * CUP_ML;
+  if (habit === 'protein') {
+    const goal = proteinGoal();
+    return Boolean(e.proteinDone) || (goal > 0 && (e.protein || 0) >= goal);
+  }
   return Boolean(e[habit]);
 }
 
 function mark(changes) {
+  checkDay(); // a tap just after midnight belongs to the new day
   const log = dailyLog();
-  log[today] = { ...log[today], ...changes };
+  log[today] = { ...log[today], ...changes, goal: proteinGoal() };
   write('log', log);
 }
+
+function renderHabits() {
+  const e = dailyLog()[today] || {};
+  const goal = proteinGoal();
+  for (const row of document.querySelectorAll('[data-habit]')) {
+    const habit = row.dataset.habit;
+    const complete = isOn(habit, e);
+    row.classList.toggle('done', complete);
+    row.querySelector('[data-tick]')?.setAttribute('aria-pressed', complete);
+    row.querySelector('.state').textContent =
+      habit === 'water' ? `${(e.water || 0) / 1000} L` :
+      habit === 'protein' ? `${e.protein || 0} g` :
+      complete ? 'Done' : '';
+  }
+  $('proteinTarget').replaceChildren(...(goal ? [`At least ${goal} g`] : [el('a', { href: '#body', textContent: 'Add your weight' }), ' to set your target']));
+  [...$('cups').children].forEach((cup, i) => cup.setAttribute('aria-pressed', (e.water || 0) >= (i + 1) * CUP_ML));
+  for (const key of ['eaten', 'burned']) {
+    if (document.activeElement !== $(key)) $(key).value = e[key] ?? '';
+  }
+}
+
+for (let i = 1; i <= CUPS; i++) {
+  const cup = el('button', { type: 'button', ariaLabel: `${i * CUP_ML} ml` });
+  // tapping the last full cup empties it
+  cup.addEventListener('click', () => { mark({ water: (dailyLog()[today]?.water === i * CUP_ML ? i - 1 : i) * CUP_ML }); render(); });
+  $('cups').append(cup);
+}
+for (const button of document.querySelectorAll('[data-tick]')) {
+  button.addEventListener('click', () => { mark({ [button.dataset.tick]: !dailyLog()[today]?.[button.dataset.tick] }); render(); });
+}
+for (const button of document.querySelectorAll('[data-protein]')) {
+  button.addEventListener('click', () => {
+    mark({ protein: Math.max(0, (dailyLog()[today]?.protein || 0) + Number(button.dataset.protein)), proteinDone: false });
+    render();
+  });
+}
+// calories are only recorded: no target and no running balance
+for (const key of ['eaten', 'burned']) {
+  $(key).addEventListener('change', () => {
+    if (!$(key).validity.valid) return $(key).reportValidity();
+    mark({ [key]: $(key).value === '' ? undefined : Number($(key).value) });
+    render();
+  });
+}
+
+function renderCalories() {
+  const log = dailyLog();
+  const cell = (n) => el('td', { textContent: n ?? '–' });
+  $('calories').replaceChildren(
+    el('tr', {}, ...['Day', 'Eaten', 'Burned'].map((t) => el('th', { scope: 'col', textContent: t }))),
+    ...[0, 1, 2, 3, 4, 5, 6].map((back) => {
+      const key = shiftKey(today, -back);
+      return el('tr', {},
+        el('th', { scope: 'row', textContent: fromKey(key).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) }),
+        cell(log[key]?.eaten), cell(log[key]?.burned));
+    }));
+}
+
+/* ---------- Measurements, with a dated snapshot of each change ---------- */
+function renderStatsNote() {
+  const last = Object.keys(store.json('statsHistory')).sort().pop();
+  $('statsNote').textContent = last
+    ? `Last updated ${fromKey(last).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}.`
+    : 'Weight in kg, height in cm, everything else in inches. Saves as you go.';
+}
+for (const input of $('statsForm').querySelectorAll('input')) {
+  input.value = store.json('stats')[input.name] ?? '';
+  input.addEventListener('change', () => {
+    if (!input.validity.valid) {
+      $('statsNote').textContent = 'Use a number from 1 to 300, with two decimals at most. Not saved.';
+      return;
+    }
+    const stats = store.json('stats');
+    if (input.value) stats[input.name] = Number(input.value);
+    else delete stats[input.name];
+    const history = store.json('statsHistory');
+    const reading = { ...history[dateKey()], [input.name]: stats[input.name] };
+    if (!input.value) delete reading[input.name];
+    if (Object.keys(reading).length) history[dateKey()] = reading;
+    else delete history[dateKey()];
+    if (store.set('stats', JSON.stringify(stats)) && store.set('statsHistory', JSON.stringify(history))) renderStatsNote();
+    else $('statsNote').textContent = 'This browser is blocking storage, so this will not be saved.';
+    render();
+  });
+}
+$('statsForm').addEventListener('submit', (event) => event.preventDefault());
 
 function tickRow(id, name, note, checked, onChange) {
   const box = el('input', { type: 'checkbox', id, checked });
@@ -161,12 +248,7 @@ function renderToday() {
   $('how').hidden = session.kind !== 'strength';
   $('cues').replaceChildren(...(session.exercises || []).flatMap((e) => [el('dt', { textContent: e.name }), el('dd', { textContent: CUES[e.name] })]));
 
-  const e = dailyLog()[today] || {};
-  $('daily').replaceChildren(...DAILY.map(([key, name, note]) => {
-    const target = key !== 'protein' ? note : weight() ? `${Math.round(weight() * 1.2)} g` : '1.2 g per kg of body weight';
-    return tickRow(key, name, target, isOn(key, e), (on) => mark(
-      key === 'water' ? { water: on ? 2000 : 0 } : key === 'protein' ? { proteinDone: on } : { [key]: on }));
-  }));
+  renderHabits();
 
   const completed = finishedOn(today)[0];
   $('homeToday').textContent = over ? 'Programme done.' : `Today: ${SESSIONS[completed || scheduled(today)].name}${completed ? ', done' : ''}.`;
@@ -270,6 +352,7 @@ function render() {
   renderToday();
   renderWeek();
   renderProgress();
+  renderCalories();
 }
 
 function showPage() {
@@ -300,6 +383,7 @@ setInterval(wake, 60000);
 
 $('foundation').append(...FOUNDATION.map(([, name, amount]) => el('li', {}, el('b', { textContent: name }), `, ${amount}`)));
 renderCountdown();
+renderStatsNote();
 renderShout();
 showPage();
 askToManifest();
