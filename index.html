@@ -14,22 +14,18 @@
 </head>
 <body>
   <!-- Icons: Phosphor (MIT), fill weight -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-home" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol><symbol id="i-goal" viewBox="0 0 256 256"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32L167.6,99.71h0l-37.71,37.71-23.95,23.95a40,40,0,0,0,62-35.67,8,8,0,1,1,16-.9,56,56,0,0,1-95.5,42.79h0a56,56,0,0,1,73.13-84.43L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></symbol><symbol id="i-checklist" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM117.66,149.66l-32,32a8,8,0,0,1-11.32,0l-16-16a8,8,0,0,1,11.32-11.32L80,164.69l26.34-26.35a8,8,0,0,1,11.32,11.32Zm0-64-32,32a8,8,0,0,1-11.32,0l-16-16A8,8,0,0,1,69.66,90.34L80,100.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM192,168H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Zm0-64H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Z"/></symbol><symbol id="i-tracker" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM200,192H56a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v76.69l34.34-34.35a8,8,0,0,1,11.32,0L128,132.69,172.69,88H144a8,8,0,0,1,0-16h48a8,8,0,0,1,8,8v48a8,8,0,0,1-16,0V99.31l-50.34,50.35a8,8,0,0,1-11.32,0L104,131.31l-40,40V176H200a8,8,0,0,1,0,16Z"/></symbol><symbol id="i-birthday" viewBox="0 0 256 256"><path d="M208,88H136V79a32.06,32.06,0,0,0,24-31c0-28-26.44-45.91-27.56-46.66a8,8,0,0,0-8.88,0C122.44,2.09,96,20,96,48a32.06,32.06,0,0,0,24,31v9H48a24,24,0,0,0-24,24v23.33a40.84,40.84,0,0,0,8,24.24V200a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V159.57a40.84,40.84,0,0,0,8-24.24V112A24,24,0,0,0,208,88ZM112,48c0-13.57,10-24.46,16-29.79,6,5.33,16,16.22,16,29.79a16,16,0,0,1-32,0Zm104,87.33c0,13.25-10.46,24.31-23.32,24.66A24,24,0,0,1,168,136a8,8,0,0,0-16,0,24,24,0,0,1-48,0,8,8,0,0,0-16,0,24,24,0,0,1-24.68,24C50.46,159.64,40,148.58,40,135.33V112a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Z"/></symbol><symbol id="i-body" viewBox="0 0 256 256"><path d="M235.32,96,96,235.31a16,16,0,0,1-22.63,0L20.68,182.63a16,16,0,0,1,0-22.63l29.17-29.17a4,4,0,0,1,5.66,0l34.83,34.83a8,8,0,0,0,11.71-.43,8.18,8.18,0,0,0-.6-11.09L66.82,119.51a4,4,0,0,1,0-5.65l15-15a4,4,0,0,1,5.66,0l34.83,34.83a8,8,0,0,0,11.71-.43,8.18,8.18,0,0,0-.6-11.09L98.83,87.51a4,4,0,0,1,0-5.65l15-15a4,4,0,0,1,5.65,0l34.83,34.83a8,8,0,0,0,11.72-.43,8.18,8.18,0,0,0-.61-11.09L130.83,55.51a4,4,0,0,1,0-5.65L160,20.69a16,16,0,0,1,22.63,0l52.69,52.68A16,16,0,0,1,235.32,96Z"/></symbol><symbol id="i-workout" viewBox="0 0 256 256"><path d="M200,64V192a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V136H104v56a16,16,0,0,1-16,16H72a16,16,0,0,1-16-16V64A16,16,0,0,1,72,48H88a16,16,0,0,1,16,16v56h48V64a16,16,0,0,1,16-16h16A16,16,0,0,1,200,64ZM36,72H32A16,16,0,0,0,16,88v32H8.27A8.18,8.18,0,0,0,0,127.47,8,8,0,0,0,8,136h8v32a16,16,0,0,0,16,16h4a4,4,0,0,0,4-4V76A4,4,0,0,0,36,72Zm220,55.47a8.18,8.18,0,0,0-8.25-7.47H240V88a16,16,0,0,0-16-16h-4a4,4,0,0,0-4,4V180a4,4,0,0,0,4,4h4a16,16,0,0,0,16-16V136h8A8,8,0,0,0,256,127.47Z"/></symbol><symbol id="i-steps" viewBox="0 0 256 256"><path d="M216.06,192v12A36,36,0,0,1,144,204V192a8,8,0,0,1,8-8h56A8,8,0,0,1,216.06,192ZM104,160h-56a8,8,0,0,0-8,8v12A36,36,0,0,0,112,180V168A8,8,0,0,0,104,160ZM76,16C64.36,16,53.07,26.31,44.2,45c-13.93,29.38-18.56,73,.29,96a8,8,0,0,0,6.2,2.93h50.55a8,8,0,0,0,6.2-2.93c18.85-23,14.22-66.65.29-96C98.85,26.31,87.57,16,76,16Zm78.8,152h50.55a8,8,0,0,0,6.2-2.93c18.85-23,14.22-66.65.29-96C202.93,50.31,191.64,40,180,40s-22.89,10.31-31.77,29c-13.93,29.38-18.56,73,.29,96A8,8,0,0,0,154.76,168Z"/></symbol><symbol id="i-water" viewBox="0 0 256 256"><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75Zm9.85,105.59a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z"/></symbol><symbol id="i-protein" viewBox="0 0 256 256"><path d="M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></symbol><symbol id="i-sleep" viewBox="0 0 256 256"><path d="M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z"/></symbol><symbol id="i-stretch" viewBox="0 0 256 256"><path d="M96,48a32,32,0,1,1,32,32A32,32,0,0,1,96,48ZM216,96H40a8,8,0,0,0,0,16h80v28.44L42.65,210.05A8,8,0,0,0,53.35,222l76.2-68.58L176,173.28V216a8,8,0,0,0,16,0V168a8,8,0,0,0-4.85-7.35L136,138.72V112h80a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-manifest" viewBox="0 0 256 256"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-diet" viewBox="0 0 256 256"><path d="M224,104h-8.37a88,88,0,0,0-175.26,0H32a8,8,0,0,0-8,8,104.35,104.35,0,0,0,56,92.28V208a16,16,0,0,0,16,16h64a16,16,0,0,0,16-16v-3.72A104.35,104.35,0,0,0,232,112,8,8,0,0,0,224,104ZM173.48,56.23q2.75,2.25,5.27,4.75a87.92,87.92,0,0,0-49.15,43H100.1A72.26,72.26,0,0,1,168,56C169.83,56,171.66,56.09,173.48,56.23ZM148.12,104a71.84,71.84,0,0,1,41.27-29.57A71.45,71.45,0,0,1,199.54,104ZM128,40a71.87,71.87,0,0,1,19,2.57A88.36,88.36,0,0,0,83.33,104H56.46A72.08,72.08,0,0,1,128,40Z"/></symbol><symbol id="i-map" viewBox="0 0 256 256"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM96,176a8,8,0,0,0-1.94.24L40,189.75V62.25L95.07,48.48l.93.46Zm120,17.75-55.07,13.77-.93-.46V80a8,8,0,0,0,1.94-.23L216,66.25Z"/></symbol></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-home" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol><symbol id="i-checklist" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM117.66,149.66l-32,32a8,8,0,0,1-11.32,0l-16-16a8,8,0,0,1,11.32-11.32L80,164.69l26.34-26.35a8,8,0,0,1,11.32,11.32Zm0-64-32,32a8,8,0,0,1-11.32,0l-16-16A8,8,0,0,1,69.66,90.34L80,100.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM192,168H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Zm0-64H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Z"/></symbol><symbol id="i-map" viewBox="0 0 256 256"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM96,176a8,8,0,0,0-1.94.24L40,189.75V62.25L95.07,48.48l.93.46Zm120,17.75-55.07,13.77-.93-.46V80a8,8,0,0,0,1.94-.23L216,66.25Z"/></symbol><symbol id="i-tracker" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM200,192H56a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v76.69l34.34-34.35a8,8,0,0,1,11.32,0L128,132.69,172.69,88H144a8,8,0,0,1,0-16h48a8,8,0,0,1,8,8v48a8,8,0,0,1-16,0V99.31l-50.34,50.35a8,8,0,0,1-11.32,0L104,131.31l-40,40V176H200a8,8,0,0,1,0,16Z"/></symbol><symbol id="i-manifest" viewBox="0 0 256 256"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/></symbol></svg>
 
   <nav class="rail" aria-label="Site">
     <a href="#home" data-nav="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
     <a href="#today" data-nav="today"><svg aria-hidden="true"><use href="#i-checklist"/></svg><span>Today</span></a>
-    <a href="#workouts" data-nav="workouts"><svg aria-hidden="true"><use href="#i-workout"/></svg><span>Workouts</span></a>
-    <a href="#diet" data-nav="diet"><svg aria-hidden="true"><use href="#i-diet"/></svg><span>Diet</span></a>
-    <a href="#goal" data-nav="goal" class="wide"><svg aria-hidden="true"><use href="#i-goal"/></svg><span>Goal</span></a>
-    <a href="#body" data-nav="body" class="wide"><svg aria-hidden="true"><use href="#i-body"/></svg><span>Body</span></a>
-    <a href="#tracker" data-nav="tracker"><svg aria-hidden="true"><use href="#i-tracker"/></svg><span>Tracker</span></a>
-    <a href="#map" data-nav="map"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Map</span></a>
+    <a href="#week" data-nav="week"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Week</span></a>
+    <a href="#progress" data-nav="progress"><svg aria-hidden="true"><use href="#i-tracker"/></svg><span>Progress</span></a>
   </nav>
 
-  <a id="shout" class="shout" href="#goal/mind">
+  <a class="shout" href="#manifest">
     <svg aria-hidden="true"><use href="#i-manifest"/></svg>
-    <span id="shoutText">Write what you're manifesting</span>
+    <span id="shoutText"></span>
   </a>
 
   <main>
@@ -37,13 +33,11 @@
       <p class="mark">Project 23</p>
       <h1><span>Goal body</span> <span>by 23.</span></h1>
       <a class="todaylink" id="homeToday" href="#today"></a>
-
       <div class="board">
         <div class="count">
           <output id="days" aria-live="polite"></output>
           <p id="daysLabel">days until I turn 23</p>
         </div>
-
         <form id="dobForm" novalidate>
           <label for="dob">My date of birth</label>
           <div class="row">
@@ -55,275 +49,51 @@
       </div>
     </section>
 
-    <section class="page today" data-page="today" hidden>
-      <header>
-        <h2>Today</h2>
-        <p id="score" role="status"></p>
-      </header>
+    <section class="page" data-page="today" hidden>
       <p id="todayDate" class="note"></p>
-      <ul class="habits">
-        <li data-habit="manifest">
-          <button type="button" class="tick" data-tick="manifest" aria-pressed="false" aria-label="Manifest done"><svg aria-hidden="true"><use href="#i-manifest"/></svg></button>
-          <div class="what"><h3>Manifest</h3><p>Say it out loud</p></div>
-          <b class="state"></b>
-        </li>
-        <li data-habit="steps">
-          <button type="button" class="tick" data-tick="steps" aria-pressed="false" aria-label="Steps done"><svg aria-hidden="true"><use href="#i-steps"/></svg></button>
-          <div class="what"><h3>Steps</h3><p>At least 10,000</p></div>
-          <b class="state"></b>
-        </li>
-        <li data-habit="stretch">
-          <button type="button" class="tick" data-tick="stretch" aria-pressed="false" aria-label="Stretch done"><svg aria-hidden="true"><use href="#i-stretch"/></svg></button>
-          <div class="what"><h3>Stretch</h3><p>Every night</p></div>
-          <b class="state"></b>
-        </li>
-        <li data-habit="sleep">
-          <button type="button" class="tick" data-tick="sleep" aria-pressed="false" aria-label="Sleep done"><svg aria-hidden="true"><use href="#i-sleep"/></svg></button>
-          <div class="what"><h3>Sleep</h3><p>8.5 hours or more</p></div>
-          <b class="state"></b>
-        </li>
-        <li data-habit="workout">
-          <button type="button" class="tick" data-tick="workout" aria-pressed="false" aria-label="Workout done"><svg aria-hidden="true"><use href="#i-workout"/></svg></button>
-          <div class="what"><h3>Workout</h3><p><span id="workoutPlan"></span></p></div>
-          <b class="state"></b>
-          <div class="more">
-            <fieldset class="run">
-              <legend>Today's run</legend>
-              <label><input type="radio" name="run" value="1"><span>1 km</span></label>
-              <label><input type="radio" name="run" value="3"><span>3 km</span></label>
-              <label><input type="radio" name="run" value="5"><span>5 km</span></label>
-            </fieldset>
-            <p id="weekRuns"></p>
-          </div>
-        </li>
-        <li data-habit="water">
-          <span class="tick" aria-hidden="true"><svg aria-hidden="true"><use href="#i-water"/></svg></span>
-          <div class="what"><h3>Water</h3><p>At least 2 litres</p></div>
-          <b class="state"></b>
-          <div class="more cups" id="cups" role="group" aria-label="Water, 250 ml each"></div>
-        </li>
-        <li data-habit="protein">
-          <span class="tick" aria-hidden="true"><svg aria-hidden="true"><use href="#i-protein"/></svg></span>
-          <div class="what"><h3>Protein</h3><p><span id="proteinTarget"></span></p></div>
-          <b class="state"></b>
-          <div class="more adds">
-            <button type="button" data-protein="-5" aria-label="Remove 5 grams">-5</button>
-            <button type="button" data-protein="5">+5 g</button>
-            <button type="button" data-protein="10">+10 g</button>
-            <button type="button" data-protein="25">+25 g</button>
-          </div>
-        </li>
-      </ul>
-      <p id="logError" class="note" role="alert"></p>
+      <h2 id="title"></h2>
+      <p id="focus" class="lead"></p>
+      <ul id="steps" class="ticks"></ul>
+      <p id="finished" class="finished" role="status"></p>
+      <details id="how" class="fold"><summary>How to do these</summary><dl id="cues"></dl></details>
+
+      <h3>Every day</h3>
+      <ul id="daily" class="ticks"></ul>
+      <details class="fold"><summary>Stretch routine, 5 to 10 minutes</summary><ul id="foundation"></ul></details>
+      <p id="error" class="note" role="alert"></p>
     </section>
 
-    <section class="page workouts" data-page="workouts" hidden>
-      <h2>Workouts</h2>
-      <nav class="tabs" aria-label="Sections">
-        <a href="#workouts/week" data-tab="week">Week</a>
-        <a href="#workouts/library" data-tab="library">My workouts</a>
-        <a href="#workouts/until" data-tab="until">Until 23</a>
-      </nav>
-
-      <div data-sub="week">
-        <ul id="weekPlan" class="split"></ul>
-        <p id="planSummary" class="note"></p>
-      </div>
-
-      <div data-sub="library">
-        <div id="workoutList" class="cards"></div>
-        <form id="workoutForm" class="entry" autocomplete="off" novalidate>
-          <label>Workout name<input name="title" required maxlength="40"></label>
-          <label>Minutes<input name="mins" type="number" inputmode="numeric" min="1" max="300" value="30" required></label>
-          <label class="full">Exercises, one per line<textarea name="exercises" rows="6" maxlength="1500" placeholder="Exercise, sets x reps"></textarea></label>
-          <div class="full actions"><button type="submit">Add workout</button><button type="button" data-cancel hidden>Cancel</button></div>
-        </form>
-      </div>
-
-      <div data-sub="until" id="until"></div>
+    <section class="page" data-page="week" hidden>
+      <h2>Week</h2>
+      <ul id="weekList" class="week"></ul>
+      <p class="lead">Tap any day to do that workout today. Missed one? Let it go, never double up.</p>
+      <p id="phase" class="note"></p>
     </section>
 
-    <section class="page diet" data-page="diet" hidden>
-      <h2>Diet</h2>
-      <nav class="tabs" aria-label="Sections">
-        <a href="#diet/meals" data-tab="meals">Meals</a>
-        <a href="#diet/day" data-tab="day">My day</a>
-        <a href="#diet/guide" data-tab="guide">Guidelines</a>
-      </nav>
-
-      <div data-sub="meals">
-        <p id="mealNote" class="note" role="status"></p>
-        <div id="mealList" class="cards"></div>
-        <form id="mealForm" class="entry" autocomplete="off" novalidate>
-          <label class="full">Meal name<input name="title" required maxlength="50"></label>
-          <label>When<select name="slot"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></label>
-          <label>Protein (g)<input name="protein" type="number" inputmode="numeric" min="0" max="200" required></label>
-          <label class="full">What's in it<textarea name="notes" rows="3" maxlength="500"></textarea></label>
-          <div class="full actions"><button type="submit">Add meal</button><button type="button" data-cancel hidden>Cancel</button></div>
-        </form>
-      </div>
-
-      <div data-sub="day">
-        <ul id="menu" class="menu"></ul>
-        <p id="menuTotal" class="sum" role="status"></p>
-      </div>
-
-      <div data-sub="guide">
-        <form id="rulesForm" class="entry">
-          <label class="full">More of<textarea name="more" rows="6" maxlength="1000"></textarea></label>
-          <label class="full">Less of<textarea name="less" rows="6" maxlength="1000"></textarea></label>
-        </form>
-        <p class="note">Saves on this device as you type.</p>
-      </div>
-      <p id="planError" class="note" role="alert"></p>
+    <section class="page" data-page="progress" hidden>
+      <h2>Progress</h2>
+      <dl id="totals" class="totals"></dl>
+      <h3>The goals</h3>
+      <ul id="goals" class="ticks"></ul>
     </section>
 
-    <section class="page goal" data-page="goal" hidden>
-      <h2>My goal</h2>
-      <nav class="tabs" aria-label="Sections">
-        <a href="#goal/body" data-tab="body">Body</a>
-        <a href="#goal/mind" data-tab="mind">Mind</a>
-      </nav>
-      <form id="goalForm" autocomplete="off">
-        <div data-sub="body">
-          <label for="can">By 23, my body can</label>
-          <input id="can" name="can" placeholder="hold a two minute plank" maxlength="80">
-          <label for="feels">It feels</label>
-          <input id="feels" name="feels" placeholder="strong, rested, mine" maxlength="80">
-          <label for="looks">And it looks</label>
-          <input id="looks" name="looks" placeholder="toned, with better posture" maxlength="80">
-        </div>
-        <div data-sub="mind">
-          <label for="mindGoal">I am manifesting</label>
-          <textarea id="mindGoal" name="mind" rows="4" maxlength="140" placeholder="Write it as if it's already true"></textarea>
-        </div>
-      </form>
-      <p id="saved" class="note" role="status">Saves on this device as you type.</p>
-    </section>
-
-    <section class="page body" data-page="body" hidden>
-      <h2>My body now</h2>
-      <form id="statsForm" autocomplete="off">
-        <label>Weight<span><input name="weight" type="number" inputmode="decimal" step="0.01" min="1" max="300" placeholder="0"><i>kg</i></span></label>
-        <label>Height<span><input name="height" type="number" inputmode="decimal" step="0.01" min="1" max="300" placeholder="0"><i>cm</i></span></label>
-        <label>Arms<span><input name="arms" type="number" inputmode="decimal" step="0.01" min="1" max="300" placeholder="0"><i>in</i></span></label>
-        <label>Bust<span><input name="bust" type="number" inputmode="decimal" step="0.01" min="1" max="300" placeholder="0"><i>in</i></span></label>
-        <label>Under-boob<span><input name="underbust" type="number" inputmode="decimal" step="0.01" min="1" max="300" placeholder="0"><i>in</i></span></label>
-        <label>Waist<span><input name="waist" type="number" inputmode="decimal" step="0.01" min="1" max="300" placeholder="0"><i>in</i></span></label>
-        <label>Hips<span><input name="hips" type="number" inputmode="decimal" step="0.01" min="1" max="300" placeholder="0"><i>in</i></span></label>
-        <label>Thighs<span><input name="thighs" type="number" inputmode="decimal" step="0.01" min="1" max="300" placeholder="0"><i>in</i></span></label>
-      </form>
-      <p id="statsNote" class="note" role="status"></p>
-    </section>
-
-    <section class="page tracker" data-page="tracker" hidden>
-      <h2>Tracker</h2>
-      <nav class="tabs" aria-label="Sections">
-        <a href="#tracker/calendar" data-tab="calendar">Calendar</a>
-        <a href="#tracker/week" data-tab="week">7 days</a>
-        <a href="#tracker/body" data-tab="body">Body</a>
-      </nav>
-      <div data-sub="calendar">
-        <dl class="totals">
-        <div><dt>Full days in a row</dt><dd id="tStreak"></dd></div>
-        <div><dt>Full days</dt><dd id="tFull"></dd></div>
-        <div><dt>Days I showed up</dt><dd id="tShown"></dd></div>
-        <div><dt>Km run</dt><dd id="tKm"></dd></div>
-      </dl>
-        <div class="panels">
-        <div class="panel">
-          <div class="month">
-            <button type="button" id="prevMonth" aria-label="Previous month">&lsaquo;</button>
-            <h3 id="monthName" aria-live="polite"></h3>
-            <button type="button" id="nextMonth" aria-label="Next month">&rsaquo;</button>
-          </div>
-          <div class="weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-          <div id="calendar" class="calendar"></div>
-          <ul class="key">
-            <li><i class="l0"></i>None</li><li><i class="l1"></i>1 to 3</li><li><i class="l2"></i>4 to 6</li><li><i class="l3"></i>All 7</li>
-          </ul>
-        </div>
-
-        <div class="panel" aria-live="polite">
-          <h3 id="dayName"></h3>
-          <p id="dayCount"></p>
-          <ul id="dayList" class="daylist"></ul>
-          <div id="dayRun" class="dayrun" role="group" aria-label="Run distance that day">
-            <button type="button" data-km="1" data-edit="run1">1 km</button>
-            <button type="button" data-km="3" data-edit="run3">3 km</button>
-            <button type="button" data-km="5" data-edit="run5">5 km</button>
-          </div>
-        </div>
-        </div>
-      </div>
-      <div data-sub="week">
-        <div class="panel">
-          <h3>Last 7 days</h3>
-          <table id="week" class="week"></table>
-        </div>
-      </div>
-      <div data-sub="body">
-        <div class="panel">
-          <h3>Body over time</h3>
-          <div id="metrics" class="metrics" role="group" aria-label="Measurement"></div>
-          <p id="now"></p>
-          <p id="change"></p>
-          <div id="chart"></div>
-          <details id="readings">
-            <summary>All readings</summary>
-            <table><tbody id="readingRows"></tbody></table>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="page map" data-page="map" hidden>
-      <h2>The route</h2>
-      <ol class="line">
-        <li>
-          <a class="station" href="#home"><span class="dot"><svg aria-hidden="true"><use href="#i-home"/></svg></span><b>Home</b></a>
-        </li>
-        <li>
-          <a class="station" href="#today"><span class="dot"><svg aria-hidden="true"><use href="#i-checklist"/></svg></span><b>Today</b></a>
-        </li>
-        <li>
-          <a class="station" href="#workouts"><span class="dot"><svg aria-hidden="true"><use href="#i-workout"/></svg></span><b>Workouts</b></a>
-          <ul><li><a href="#workouts/week">Week split</a></li><li><a href="#workouts/library">My workouts</a></li><li><a href="#workouts/until">Until 23</a></li></ul>
-        </li>
-        <li>
-          <a class="station" href="#diet"><span class="dot"><svg aria-hidden="true"><use href="#i-diet"/></svg></span><b>Diet</b></a>
-          <ul><li><a href="#diet/meals">Meals</a></li><li><a href="#diet/day">My day</a></li><li><a href="#diet/guide">Guidelines</a></li></ul>
-        </li>
-        <li>
-          <a class="station" href="#goal"><span class="dot"><svg aria-hidden="true"><use href="#i-goal"/></svg></span><b>Goal</b></a>
-          <ul><li><a href="#goal/body">Body</a></li><li><a href="#goal/mind">Mind</a></li></ul>
-        </li>
-        <li>
-          <a class="station" href="#body"><span class="dot"><svg aria-hidden="true"><use href="#i-body"/></svg></span><b>Body</b></a>
-        </li>
-        <li>
-          <a class="station" href="#tracker"><span class="dot"><svg aria-hidden="true"><use href="#i-tracker"/></svg></span><b>Tracker</b></a>
-          <ul><li><a href="#tracker/calendar">Calendar</a></li><li><a href="#tracker/week">Last 7 days</a></li><li><a href="#tracker/body">Body over time</a></li></ul>
-        </li>
-        <li class="end">
-          <a class="station" href="#home"><span class="dot"><svg aria-hidden="true"><use href="#i-birthday"/></svg></span><b>Birthday</b></a>
-          <p id="bdayShort">Final stop</p>
-        </li>
-      </ol>
+    <section class="page" data-page="manifest" hidden>
+      <h2>Manifest</h2>
+      <label for="mind" class="note">I am manifesting</label>
+      <textarea id="mind" rows="4" maxlength="140" placeholder="Write it as if it's already true"></textarea>
     </section>
   </main>
 
-  <dialog id="daily" aria-labelledby="dailyText">
+  <dialog id="ask" aria-labelledby="askText">
     <p>Say it out loud.</p>
-    <h2 id="dailyText"></h2>
+    <h2 id="askText"></h2>
     <div>
       <button type="button" id="said">I said it</button>
       <button type="button" id="later">Later</button>
     </div>
   </dialog>
 
+  <script src="programme.js"></script>
   <script src="app.js"></script>
-  <script src="tracker.js"></script>
-  <script src="plan.js"></script>
 </body>
 </html>
